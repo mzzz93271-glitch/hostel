@@ -21,7 +21,8 @@ def get_connection():
         dbname=os.getenv("DB_NAME")
     )
 
-# --- БОКОВАЯ ПАНЕЛЬ: БРОНИРОВАНИЕ ---
+# боковая панель
+
 st.sidebar.header("Новое бронирование")
 
 conn = get_connection()
@@ -46,7 +47,7 @@ if st.sidebar.button("Забронировать"):
     else:
         total_price = nights * price
         
-        # --- ПРОВЕРКА НА ЗАНЯТОСТЬ (ДОБАВИЛ ЭТУ ЛОГИКУ) ---
+        # проверка
         conn = get_connection()
         cursor = conn.cursor()
         
@@ -75,7 +76,7 @@ if st.sidebar.button("Забронировать"):
                 cursor.close()
                 conn.close()
                 
-# --- ОСНОВНАЯ ЧАСТЬ ---
+# основа
 col1, col2 = st.columns(2)
 
 with col1:
